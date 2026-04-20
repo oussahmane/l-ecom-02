@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+
+@source "../views/**/*.blade.php";
+@source "../js/**/*.js";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Montserrat", sans-serif;
+  
+  --color-primary: #000000;
+  --color-accent: #0b0b0b;
+  --color-surface: #f9f9f9;
+}
+
+@layer base {
+  body {
+    @apply bg-white text-zinc-900 antialiased selection:bg-black selection:text-white;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display text-black font-extrabold tracking-tight;
+  }
+}
+
+@layer components {
+  /* Premium Buttons */
+  .btn-primary {
+    @apply bg-black text-white px-8 py-4 uppercase tracking-[0.2em] text-[10px] font-black inline-block text-center hover:bg-zinc-800 transition-all duration-500 transform hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply border border-black text-black px-8 py-4 uppercase tracking-[0.2em] text-[10px] font-black inline-block text-center hover:bg-black hover:text-white transition-all duration-500 transform hover:-translate-y-0.5 active:translate-y-0;
+  }
+
+  /* Refined Product Card */
+  .product-box {
+    @apply relative bg-white transition-all duration-700 flex flex-col group;
+  }
+
+  .product-card-image-wrapper {
+    @apply relative overflow-hidden bg-zinc-50 aspect-[4/5];
+  }
+
+  .product-card-image {
+    @apply w-full h-full object-cover block transition-transform duration-1000 group-hover:scale-105;
+  }
+
+  /* Glassmorphism & Overlays */
+  .glass-dark {
+    @apply bg-black/80 backdrop-blur-md text-white border border-white/10;
+  }
+
+  .glass-light {
+    @apply bg-white/80 backdrop-blur-md text-black border border-white/20;
+  }
+
+  /* Custom Input Style */
+  input[type="text"], input[type="email"], input[type="tel"], textarea, select {
+    @apply border border-zinc-200 px-5 py-3.5 bg-zinc-50 focus:bg-white focus:border-black focus:ring-0 outline-none text-[11px] font-bold uppercase tracking-widest transition-all duration-300;
+  }
+}
+
+/* Utilities */
+.section-padding {
+  @apply py-20 md:py-32;
+}
+
+.max-container {
+  @apply max-w-[1440px] mx-auto px-6 md:px-12;
+}
+
+.text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-black to-zinc-500;
+}

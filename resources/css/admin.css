@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+/* Ground Zero Admin Reset: High Contrast & Visibility */
+:root {
+    --wp-dark: #1d2327;
+    --wp-light: #f0f0f1;
+    --accent: #2271b1;
+}
+
+@layer base {
+    body {
+        @apply bg-[#f0f0f1] text-zinc-900 antialiased;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Helvetica Neue", sans-serif;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+        @apply text-zinc-900 font-bold tracking-tight;
+    }
+}
+
+@layer components {
+    /* WP Box Pattern */
+    .wp-box {
+        @apply bg-white border border-zinc-200 shadow-sm rounded-none overflow-hidden;
+    }
+
+    .wp-box-header {
+        @apply px-4 py-2 bg-zinc-50 border-b border-zinc-200 flex items-center justify-between;
+    }
+
+    .wp-box-title {
+        @apply text-[11px] font-black uppercase tracking-widest text-zinc-500;
+    }
+
+    /* Table Foundations */
+    .wp-table {
+        @apply w-full text-sm text-left;
+    }
+
+    .wp-table th {
+        @apply px-4 py-2 bg-zinc-50 text-[10px] font-black uppercase tracking-widest text-zinc-800 border-b border-zinc-200;
+    }
+
+    .wp-table td {
+        @apply px-4 py-3 border-b border-zinc-100 text-zinc-800 align-middle;
+    }
+
+    .wp-table tr:hover {
+        @apply bg-zinc-50/50;
+    }
+
+    /* WP Button Standard */
+    .wp-btn {
+        @apply inline-flex items-center justify-center px-6 py-2.5 text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-150 active:scale-95 shadow-sm;
+    }
+
+    .wp-btn-primary {
+        @apply inline-flex items-center justify-center px-6 py-2.5 text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-150 active:scale-95 shadow-sm bg-black text-white hover:bg-zinc-800 shadow-zinc-500/20;
+    }
+
+    .wp-btn-secondary {
+        @apply inline-flex items-center justify-center px-6 py-2.5 text-[11px] font-black uppercase tracking-[0.2em] transition-all duration-150 active:scale-95 shadow-sm bg-white border border-zinc-200 text-zinc-900 hover:bg-zinc-50;
+    }
+}
